@@ -1,0 +1,53 @@
+# ArgoCD Helm Chart Values for Local Kubernetes
+# This configuration uses NodePort for external access
+
+# Global settings
+global:
+  domain: argocd.local
+
+# Server configuration
+server:
+  service:
+    type: NodePort
+    nodePortHttp: 30080
+    nodePortHttps: 30443
+
+  # Disable HA for local development
+  replicas: 1
+
+  # Additional server configuration
+  extraArgs:
+    - --insecure
+
+# Controller configuration
+controller:
+  replicas: 1
+
+# Repo server configuration
+repoServer:
+  replicas: 1
+
+# Redis configuration
+redis:
+  enabled: true
+
+# ApplicationSet controller configuration
+applicationSet:
+  replicas: 1
+
+# Notifications controller configuration
+notifications:
+  enabled: true
+
+# Dex configuration (for SSO - disabled for local)
+dex:
+  enabled: false
+
+# Configs
+configs:
+  # Repository credentials (if needed)
+  credentialTemplates: {}
+
+  # Server configuration
+  params:
+    server.insecure: true
